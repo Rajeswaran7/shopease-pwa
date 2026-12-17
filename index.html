@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b4bdb">
+  <meta name="description" content="ShopEase is a simple installable online shopping Progressive Web App.">
+  <title>ShopEase – Online Shopping</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ShopEase home"><span class="brand-mark">S</span> ShopEase</a>
+    <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></div>
+    <button id="installBtn" class="install-btn" hidden>＋ Install app</button>
+    <button id="cartToggle" class="cart-button" aria-label="Open shopping cart">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EVERYDAY ESSENTIALS, MADE EASY</p>
+        <h1>Find your next<br><span>favourite thing.</span></h1>
+        <p>Discover useful products at great prices. Shop anywhere, even when you're offline.</p>
+        <a href="#products" class="hero-cta">Explore products <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="bag">🛍️</div><div class="float-tag tag-one">NEW</div><div class="float-tag tag-two">GOOD DEALS</div></div>
+    </section>
+
+    <section class="benefits" aria-label="Shopping benefits">
+      <div><span>🚚</span><p><b>Easy ordering</b><small>Simple checkout</small></p></div>
+      <div><span>🔒</span><p><b>Safe demo checkout</b><small>No real payments</small></p></div>
+      <div><span>📶</span><p><b>Offline ready</b><small>App shell is cached</small></p></div>
+    </section>
+
+    <section class="catalog" id="products">
+      <div class="section-heading"><div><p class="eyebrow">OUR COLLECTION</p><h2>Popular products</h2></div><span id="resultCount" class="result-count"></span></div>
+      <div class="filters" id="categoryFilters" aria-label="Product categories">
+        <button class="filter active" data-category="All">All items</button>
+        <button class="filter" data-category="Electronics">Electronics</button>
+        <button class="filter" data-category="Fashion">Fashion</button>
+        <button class="filter" data-category="Home">Home</button>
+        <button class="filter" data-category="Accessories">Accessories</button>
+      </div>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>No products match your search.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span> ShopEase</a><p>Student project demonstration · No real transactions are processed.</p><p>© <span id="year"></span> ShopEase</p></footer>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="cartPanel" class="cart-panel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2></div><button id="closeCart" class="icon-button" aria-label="Close cart">✕</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><p class="cart-note">Demo checkout only. No payment will be collected.</p><button id="checkoutBtn" class="checkout-btn">Proceed to checkout →</button></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
